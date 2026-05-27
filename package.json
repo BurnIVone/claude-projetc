@@ -1,0 +1,15 @@
+{
+  "name": "claude-subscription-orders",
+  "version": "1.0.0",
+  "description": "Локальный сервер для приёма заказов по уникальным кодам Digiseller",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}
