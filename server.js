@@ -18,11 +18,7 @@ const crypto = require('crypto');
 // КОНФИГ
 // =============================================================
 const PORT = process.env.PORT || 3000;
-// Куда сохранять данные: на Render используем персистентный диск, локально — рядом с файлом
-const DATA_DIR = process.env.RENDER ? '/opt/render/project/src/data-disk' : __dirname;
-const DATA_FILE = path.join(DATA_DIR, 'data.json');
-// Создаём папку если её нет (для первого запуска на Render)
-try { if (!require('fs').existsSync(DATA_DIR)) require('fs').mkdirSync(DATA_DIR, { recursive: true }); } catch(e) {}
+const DATA_FILE = path.join(__dirname, 'data.json');
 
 const DEFAULT_INSTRUCTIONS = `Здравствуйте! Спасибо за покупку.
 
