@@ -1,0 +1,22 @@
+# Конфигурация для Render.com
+# Render автоматически считает этот файл и поднимет сервис
+
+services:
+  - type: web
+    name: claude-orders
+    env: node
+    plan: free
+    region: frankfurt          # ближайший к большинству пользователей RU
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/instructions
+    autoDeploy: true           # авто-деплой при каждом push в main
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: SESSION_SECRET
+        generateValue: true    # Render сгенерирует случайный секрет
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/data-disk
+      sizeGB: 1
