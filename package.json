@@ -4,6 +4,9 @@
   "description": "Локальный сервер для приёма заказов по уникальным кодам Digiseller",
   "main": "server.js",
   "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
