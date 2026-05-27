@@ -1,22 +1,20 @@
-# Конфигурация для Render.com
-# Render автоматически считает этот файл и поднимет сервис
+# Конфигурация для Render.com (бесплатный тариф, без диска)
+# Данные хранятся в data.json внутри контейнера.
+# При каждом деплое (push в main) файл пересоздаётся — это нормально для тестов.
+# Для продакшена позже добавим persistent disk ($7/мес) или Postgres (бесплатно).
 
 services:
   - type: web
     name: claude-orders
     env: node
     plan: free
-    region: frankfurt          # ближайший к большинству пользователей RU
+    region: frankfurt
     buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /api/instructions
-    autoDeploy: true           # авто-деплой при каждом push в main
+    autoDeploy: true
     envVars:
       - key: NODE_VERSION
         value: 20
       - key: SESSION_SECRET
-        generateValue: true    # Render сгенерирует случайный секрет
-    disk:
-      name: data
-      mountPath: /opt/render/project/src/data-disk
-      sizeGB: 1
+        generateValue: true
